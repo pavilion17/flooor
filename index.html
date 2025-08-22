@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Love You - Gerberas</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      height:100vh;
+      background:#0d0d2b;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family:'Segoe UI',sans-serif;
+    }
+
+    h1{
+      position:absolute;
+      color:white;
+      font-size:3em;
+      font-weight:bold;
+      text-shadow:0 0 15px rgba(255,255,255,0.8);
+      z-index:10;
+    }
+
+    .flower{
+      position:absolute;
+      border-radius:50%; /* forma circular base */
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      opacity:0.9;
+      animation:float linear forwards;
+    }
+
+    .petal{
+      position:absolute;
+      width:40%;
+      height:40%;
+      border-radius:50%;
+      transform-origin:50% 100%;
+    }
+
+    .center{
+      width:35%;
+      height:35%;
+      border-radius:50%;
+      background:#fff7cc;
+      z-index:2;
+    }
+
+    @keyframes float {
+      from {
+        transform:translateY(110vh) rotate(0deg);
+        opacity:1;
+      }
+      to {
+        transform:translateY(-20vh) rotate(360deg);
+        opacity:0;
+      }
+    }
+
+    audio{display:none;}
+  </style>
+</head>
+<body>
+  <h1>I Love You</h1>
+
+  <!-- 🎶 Música de fondo -->
+  <audio id="bg-music" autoplay loop>
+    <source src="tu_cancion.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Paleta de colores cálidos/pasteles
+    const colors=[
+      ['#FF5E7E','#FFB6C1'], // rosa
+      ['#FF9966','#FFD580'], // coral-durazno
+      ['#FFD93D','#FF9E00'], // amarillo-naranja
+      ['#FF6F91','#FFC1CF'], // rosado pastel
+      ['#9B5DE5','#D0A3FF']  // violeta-lavanda
+    ];
+
+    function createFlower(){
+      const flower=document.createElement('div');
+      flower.classList.add('flower');
+
+      // Posición aleatoria
+      flower.style.left=Math.random()*window.innerWidth+'px';
+
+      // Tamaño aleatorio
+      const size=40+Math.random()*60;
+      flower.style.width=size+'px';
+      flower.style.height=size+'px';
+
+      // Animación duración
+      const dur=7+Math.random()*5;
+      flower.style.animationDuration=dur+'s';
+
+      // Rotación inicial
+      flower.style.transform=`rotate(${Math.random()*360}deg)`;
+
+      // Crear pétalos
+      const grad=colors[Math.floor(Math.random()*colors.length)];
+      const numPetals=8+Math.floor(Math.random()*5); // entre 8 y 12
+      for(let i=0;i<numPetals;i++){
+        const petal=document.createElement('div');
+        petal.classList.add('petal');
+        petal.style.background=`radial-gradient(circle at center, ${grad[0]}, ${grad[1]})`;
+        petal.style.transform=`rotate(${(360/numPetals)*i}deg) translateY(-35%)`;
+        flower.appendChild(petal);
+      }
+
+      // Centro de la flor
+      const center=document.createElement('div');
+      center.classList.add('center');
+      flower.appendChild(center);
+
+      document.body.appendChild(flower);
+
+      // Eliminar al terminar animación
+      setTimeout(()=>flower.remove(),dur*1000);
+    }
+
+    // Crear flores constantemente
+    setInterval(createFlower,500);
+
+    // Asegurar música en móviles
+    document.body.addEventListener('click',()=>{
+      document.getElementById('bg-music').play();
+    });
+  </script>
+</body>
+</html>
